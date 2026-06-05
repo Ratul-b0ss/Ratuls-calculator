@@ -1,0 +1,1029 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <main class="relative bg-black min-h-screen pb-24 overflow-x-hidden">
+    <!-- Faint grid background / radial overlay -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#141414_1px,transparent_1px),linear-gradient(to_bottom,#141414_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-40 pointer-events-none"></div>
+
+    <!-- Hero Header Section -->
+    <section class="relative px-6 pt-16 pb-8 text-center z-10">
+      <div class="mx-auto max-w-6xl">
+        <h1 class="text-4xl sm:text-5xl font-semibold tracking-tighter text-white font-sans">
+          Creator calculator.
+        </h1>
+      </div>
+    </section>
+
+    <!-- Main Content Section -->
+    <section id="calculator" class="relative z-10 px-6 max-w-6xl mx-auto space-y-6">
+      
+      <!-- Top Section: Inputs Panel Horizontally -->
+      <div class="border border-[#262626] bg-[#0a0a0a] rounded-lg p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- Column 1: Platform & Views -->
+          <div class="space-y-6">
+            <!-- Platform Selector -->
+            <div>
+              <span class="block font-mono text-[11px] text-[#737373] uppercase tracking-wider mb-2.5">01 // SELECT PLATFORM</span>
+              <div class="relative" id="platformDropdown">
+                <button type="button" class="custom-dropdown-trigger text-left" id="platformTrigger" aria-expanded="false" aria-haspopup="dialog" aria-describedby="platformHint">
+                  <span class="trigger-text text-[#737373]">Choose platform...</span>
+                  <svg class="chevron-icon h-3.5 w-3.5 text-[#737373]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+              </div>
+              <p id="platformHint" class="mt-2 text-[10px] text-[#525252] font-mono">
+                Platform choice applies preset baseline RPM default.
+              </p>
+            </div>
+
+            <!-- Monthly Views -->
+            <div class="pt-4 border-t border-[#1f1f1f]">
+              <div class="flex items-end justify-between mb-2">
+                <div>
+                  <label for="viewsRange" class="block font-mono text-[11px] text-[#737373] uppercase tracking-wider">02 // MONTHLY VIEWS</label>
+                </div>
+                <div class="text-right">
+                  <span class="font-mono text-sm font-medium text-white tracking-tight" id="viewsNumber">—</span>
+                </div>
+              </div>
+
+              <div class="py-1">
+                <input id="viewsRange" class="range-slider w-full" type="range" min="1000" max="100000000" step="1000" value="1000000" aria-label="Views range slider" />
+              </div>
+
+              <div class="relative mt-2">
+                <label for="viewsInput" class="sr-only">Views per month</label>
+                <input id="viewsInput" type="number" min="0" max="9999999999" class="w-full bg-[#000000] border border-[#262626] rounded-[6px] px-3 py-1.5 font-mono text-xs text-white focus:outline-none focus:border-white transition-colors" value="1000000" aria-label="Manual views input" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[10px] text-[#525252]">views/mo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Niche & Location -->
+          <div class="space-y-6 lg:border-l lg:border-[#1f1f1f] lg:pl-6">
+            <!-- Content Niche -->
+            <div>
+              <span class="block font-mono text-[11px] text-[#737373] uppercase tracking-wider mb-2.5">03 // CONTENT NICHE</span>
+              <div class="relative" id="nicheDropdown">
+                <button type="button" class="custom-dropdown-trigger text-left" id="nicheTrigger" aria-expanded="false" aria-haspopup="dialog">
+                  <span class="trigger-text text-[#737373]">Choose niche...</span>
+                  <svg class="chevron-icon h-3.5 w-3.5 text-[#737373]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Audience Location -->
+            <div class="pt-4 border-t border-[#1f1f1f]">
+              <span class="block font-mono text-[11px] text-[#737373] uppercase tracking-wider mb-2.5">04 // AUDIENCE LOCATION</span>
+              <div class="relative" id="locationDropdown">
+                <button type="button" class="custom-dropdown-trigger text-left" id="locationTrigger" aria-expanded="false" aria-haspopup="dialog">
+                  <span class="trigger-text text-[#737373]">Choose location...</span>
+                  <svg class="chevron-icon h-3.5 w-3.5 text-[#737373]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: Monetization & RPM Tuning -->
+          <div class="space-y-6 lg:border-l lg:border-[#1f1f1f] lg:pl-6">
+            <!-- Monetization Method -->
+            <div>
+              <span class="block font-mono text-[11px] text-[#737373] uppercase tracking-wider mb-2.5">05 // MONETIZATION CONTEXT</span>
+              <div class="relative" id="monetizationDropdown">
+                <button type="button" class="custom-dropdown-trigger text-left" id="monetizationTrigger" aria-expanded="false" aria-haspopup="dialog">
+                  <span class="trigger-text text-[#737373]">Choose monetization...</span>
+                  <svg class="chevron-icon h-3.5 w-3.5 text-[#737373]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- RPM / CPM Fine-Tuning -->
+            <div class="pt-4 border-t border-[#1f1f1f]">
+              <div class="flex items-end justify-between mb-2">
+                <div>
+                  <label for="rpmRange" class="block font-mono text-[11px] text-[#737373] uppercase tracking-wider">06 // RPM FINE-TUNING</label>
+                </div>
+                <div class="text-right">
+                  <span class="font-mono text-sm font-medium text-white tracking-tight" id="rpmDisplayVal">—</span>
+                </div>
+              </div>
+
+              <div class="py-1">
+                <input id="rpmRange" class="range-slider w-full" type="range" min="0" max="150" step="0.10" value="8.50" aria-label="RPM fine-tuning slider" />
+              </div>
+
+              <div class="flex items-center justify-between mt-1 px-0.5">
+                <span class="font-mono text-[10px] text-[#525252]" id="rpmRangeMin">$0.00</span>
+                <span class="font-mono text-[10px] text-[#525252]" id="rpmRangeMax">$150.00</span>
+              </div>
+
+              <div class="relative mt-2">
+                <label for="rpmInput" class="sr-only">RPM value</label>
+                <input id="rpmInput" type="number" min="0" max="1000" step="0.01" class="w-full bg-[#000000] border border-[#262626] rounded-[6px] px-3 py-1.5 font-mono text-xs text-white focus:outline-none focus:border-white transition-colors" value="8.50" aria-label="Manual RPM input" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[10px] text-[#525252]">USD / 1K views</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bottom Section: Results & Formula Horizontally -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Live Estimates Card (redesigned) -->
+        <div class="border border-[#262626] bg-[#0a0a0a] rounded-lg p-6 relative overflow-hidden">
+          <!-- Subtle top accent line -->
+          <div class="absolute top-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+          
+          <div>
+            <!-- Header with platform + currency selector -->
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[11px] text-[#737373] uppercase tracking-wider">ESTIMATED PAYOUT</span>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[10px] text-white bg-[#1a1a1a] border border-[#262626] px-2.5 py-1 rounded" id="platformLabel">Select Platform</span>
+                <button type="button" class="font-mono text-[11px] text-[#a3a3a3] bg-[#1a1a1a] border border-[#262626] px-2.5 py-1 rounded hover:border-[#404040] hover:text-white transition-colors" id="currencyTrigger" aria-haspopup="dialog">
+                  <span id="currencyLabel">USD</span>
+                  <svg class="inline-block h-2.5 w-2.5 ml-1 -mr-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Monthly Hero Section -->
+            <div class="text-center py-6">
+              <div class="font-mono text-[10px] text-[#525252] uppercase tracking-wider mb-3">MONTHLY EARNINGS</div>
+              <div class="relative inline-block">
+                <div class="text-5xl sm:text-6xl font-semibold tracking-tighter text-white" id="monthlyOut">—</div>
+              </div>
+              <div class="font-mono text-[10px] text-[#525252] mt-3">(views ÷ 1,000) × RPM</div>
+            </div>
+
+            <!-- Daily & Yearly → side-by-side cards -->
+            <div class="grid grid-cols-2 gap-3 pt-4 border-t border-[#1f1f1f]">
+              <div class="text-center py-2.5 bg-[#080808] rounded-md border border-[#1a1a1a]">
+                <div class="font-mono text-[9px] text-[#525252] uppercase tracking-wider mb-1.5">DAILY</div>
+                <div class="text-lg font-semibold tracking-tight text-white/90" id="dailyOut">—</div>
+                <div class="font-mono text-[8px] text-[#525252] mt-1">monthly ÷ 30</div>
+              </div>
+              <div class="text-center py-2.5 bg-[#080808] rounded-md border border-[#1a1a1a]">
+                <div class="font-mono text-[9px] text-[#525252] uppercase tracking-wider mb-1.5">YEARLY</div>
+                <div class="text-lg font-semibold tracking-tight text-white/90" id="yearlyOut">—</div>
+                <div class="font-mono text-[8px] text-[#525252] mt-1">monthly × 12</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Formula Card -->
+        <div id="formula" class="border border-[#262626] bg-[#0a0a0a] rounded-lg p-5 flex flex-col justify-between">
+          <div>
+            <span class="block font-mono text-[11px] text-[#737373] uppercase tracking-wider mb-4">07 // HOW IT IS CALCULATED</span>
+            
+            <!-- Visual Math Pipeline -->
+            <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center text-center">
+              
+              <!-- Views -->
+              <div class="flex-1 bg-black border border-[#1f1f1f] rounded-md p-3 flex flex-col justify-center min-w-0">
+                <span class="text-[9px] font-mono text-[#737373]">VIEWS / MO</span>
+                <span class="text-sm font-semibold text-white mt-1 truncate" id="flowViews">—</span>
+              </div>
+              
+              <!-- Divider 1 -->
+              <div class="flex items-center justify-center text-[#525252] font-mono text-[11px] py-0.5 sm:py-0 select-none">
+                ÷ 1k
+              </div>
+              
+              <!-- Effective RPM -->
+              <div class="flex-1 bg-black border border-[#1f1f1f] rounded-md p-3 flex flex-col justify-center min-w-0">
+                <span class="text-[9px] font-mono text-[#737373]">EFFECTIVE RPM</span>
+                <span class="text-sm font-semibold text-white mt-1 truncate" id="flowRpm">—</span>
+                <span class="text-[8px] text-[#525252] font-mono mt-0.5 truncate" id="flowRpmCalc">—</span>
+              </div>
+              
+              <!-- Divider 2 -->
+              <div class="flex items-center justify-center text-[#525252] font-mono text-[11px] py-0.5 sm:py-0 select-none">
+                =
+              </div>
+              
+              <!-- Result -->
+              <div class="flex-1 bg-white rounded-md p-3 flex flex-col justify-center text-black min-w-0">
+                <span class="text-[9px] font-mono text-[#737373] opacity-60">EST. REVENUE</span>
+                <span class="text-sm font-semibold text-black mt-1 truncate" id="flowRev">—</span>
+              </div>
+              
+            </div>
+            
+            <!-- Dynamic Narrative Explanation -->
+            <div class="mt-4 pt-4 border-t border-[#1f1f1f] text-xs text-[#a3a3a3] leading-relaxed" id="formulaExplanation">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Modals Layout Area -->
+    
+    <!-- Platform Modal -->
+    <div id="platformModal" role="dialog" aria-modal="true" aria-labelledby="platformModalTitle" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+      <div class="bg-[#0a0a0a] border border-[#262626] rounded-xl max-w-sm w-full p-6 shadow-2xl animate-modal-show flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between border-b border-[#1f1f1f] pb-3 mb-4">
+            <span id="platformModalTitle" class="font-mono text-xs text-[#a3a3a3] uppercase tracking-wider">01 // SELECT PLATFORM</span>
+            <button type="button" class="close-modal-btn font-mono text-xs text-[#737373] hover:text-white transition-colors" data-modal="platform">
+              esc [x]
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5" id="platformModalList">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Niche Modal -->
+    <div id="nicheModal" role="dialog" aria-modal="true" aria-labelledby="nicheModalTitle" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+      <div class="bg-[#0a0a0a] border border-[#262626] rounded-xl max-w-sm w-full p-6 shadow-2xl animate-modal-show flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between border-b border-[#1f1f1f] pb-3 mb-4">
+            <span id="nicheModalTitle" class="font-mono text-xs text-[#a3a3a3] uppercase tracking-wider">03 // SELECT CONTENT NICHE</span>
+            <button type="button" class="close-modal-btn font-mono text-xs text-[#737373] hover:text-white transition-colors" data-modal="niche">
+              esc [x]
+            </button>
+          </div>
+          <div class="space-y-2" id="nicheModalList">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Location Modal -->
+    <div id="locationModal" role="dialog" aria-modal="true" aria-labelledby="locationModalTitle" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+      <div class="bg-[#0a0a0a] border border-[#262626] rounded-xl max-w-sm w-full p-6 shadow-2xl animate-modal-show flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between border-b border-[#1f1f1f] pb-3 mb-4">
+            <span id="locationModalTitle" class="font-mono text-xs text-[#a3a3a3] uppercase tracking-wider">04 // SELECT AUDIENCE LOCATION</span>
+            <button type="button" class="close-modal-btn font-mono text-xs text-[#737373] hover:text-white transition-colors" data-modal="location">
+              esc [x]
+            </button>
+          </div>
+          <div class="space-y-2" id="locationModalList">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monetization Modal -->
+    <div id="monetizationModal" role="dialog" aria-modal="true" aria-labelledby="monetizationModalTitle" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+      <div class="bg-[#0a0a0a] border border-[#262626] rounded-xl max-w-sm w-full p-6 shadow-2xl animate-modal-show flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between border-b border-[#1f1f1f] pb-3 mb-4">
+            <span id="monetizationModalTitle" class="font-mono text-xs text-[#a3a3a3] uppercase tracking-wider">05 // SELECT MONETIZATION METHOD</span>
+            <button type="button" class="close-modal-btn font-mono text-xs text-[#737373] hover:text-white transition-colors" data-modal="monetization">
+              esc [x]
+            </button>
+          </div>
+          <div class="space-y-2" id="monetizationModalList">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Currency Modal -->
+    <div id="currencyModal" role="dialog" aria-modal="true" aria-labelledby="currencyModalTitle" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+      <div class="bg-[#0a0a0a] border border-[#262626] rounded-xl max-w-sm w-full p-6 shadow-2xl animate-modal-show flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between border-b border-[#1f1f1f] pb-3 mb-4">
+            <span id="currencyModalTitle" class="font-mono text-xs text-[#a3a3a3] uppercase tracking-wider">SELECT CURRENCY</span>
+            <button type="button" class="close-modal-btn font-mono text-xs text-[#737373] hover:text-white transition-colors" data-modal="currency">
+              esc [x]
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5" id="currencyModalList">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <style is:global>
+    /* Styling overrides for stark monochrome theme */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    /* Range slider custom styling */
+    .range-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: #262626;
+      border-radius: 2px;
+      outline: none;
+    }
+    .range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: #ffffff;
+      cursor: pointer;
+      border: none;
+      transition: transform 100ms ease;
+    }
+    .range-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.25);
+    }
+    .range-slider::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: #ffffff;
+      cursor: pointer;
+      border: none;
+      transition: transform 100ms ease;
+    }
+    .range-slider::-moz-range-thumb:hover {
+      transform: scale(1.25);
+    }
+
+    /* High-fidelity Custom dropdown trigger box */
+    .custom-dropdown-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      height: 38px;
+      background-color: #000000;
+      border: 1px solid #262626;
+      border-radius: 6px;
+      padding: 0 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #ffffff;
+      cursor: pointer;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .custom-dropdown-trigger:hover {
+      border-color: #404040;
+    }
+    .custom-dropdown-trigger:focus-visible {
+      outline: none;
+      border-color: #ffffff;
+      box-shadow: 0 0 0 1px #ffffff;
+    }
+
+    /* Modal showing animations */
+    @keyframes modalShow {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-modal-show {
+      animation: modalShow 130ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Modal list items */
+    .modal-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #a3a3a3;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 100ms ease, color 100ms ease, background-color 100ms ease;
+      text-align: left;
+    }
+
+    /* Animations for live numerical swapping */
+    @keyframes valueFadeIn {
+      from {
+        opacity: 0.7;
+        transform: translateY(1px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .fade-swap-num {
+      animation: valueFadeIn 120ms cubic-bezier(0, 0, 0.2, 1);
+      display: inline-block;
+    }
+  </style>
+
+  <script is:inline>
+    const el = (id) => document.getElementById(id);
+
+    // Formatter helpers
+    const formatNumber = (num) => {
+      if (!isFinite(num)) return '0';
+      return new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 }).format(num);
+    };
+
+    const getCurrencyLocale = () => currentCurrency ? currentCurrency.locale : 'en-US';
+    const getCurrencyCode = () => currentCurrency ? currentCurrency.code : 'USD';
+
+    const formatMoney = (num) => {
+      if (!isFinite(num)) return `${currentCurrency ? currentCurrency.symbol : '$'}0`;
+      return new Intl.NumberFormat(getCurrencyLocale(), { style: 'currency', currency: getCurrencyCode(), maximumFractionDigits: 0 }).format(num);
+    };
+
+    const formatMoneyDecimal = (num) => {
+      if (!isFinite(num)) {
+        const sym = currentCurrency ? currentCurrency.symbol : '$';
+        return currentCurrency?.noDecimal ? `${sym}0` : `${sym}0.00`;
+      }
+      return new Intl.NumberFormat(getCurrencyLocale(), { style: 'currency', currency: getCurrencyCode(), minimumFractionDigits: currentCurrency?.noDecimal ? 0 : 2, maximumFractionDigits: currentCurrency?.noDecimal ? 0 : 2 }).format(num);
+    };
+
+    const clamp = (val, min, max) => Math.min(max, Math.max(min, val));
+
+    const convertToCurrency = (usdAmount) => {
+      const rate = currentCurrency ? currentCurrency.rate : 1;
+      return usdAmount * rate;
+    };
+
+    // Data configurations using monochrome accent mapping
+    const platforms = [
+      { id: 'yt_long', label: 'YouTube Long', rpmDefault: 5.00, rpmMin: 0.0, rpmMax: 200.0 },
+      { id: 'yt_short', label: 'YT Shorts', rpmDefault: 0.40, rpmMin: 0.0, rpmMax: 30.0 },
+      { id: 'tiktok', label: 'TikTok', rpmDefault: 1.00, rpmMin: 0.0, rpmMax: 60.0 },
+      { id: 'ig_reels', label: 'IG Reels', rpmDefault: 0.60, rpmMin: 0.0, rpmMax: 40.0 },
+      { id: 'fb_reels', label: 'FB Reels', rpmDefault: 0.50, rpmMin: 0.0, rpmMax: 30.0 },
+      { id: 'twitch', label: 'Twitch', rpmDefault: 2.00, rpmMin: 0.0, rpmMax: 100.0 },
+      { id: 'x_twitter', label: 'X (Twitter)', rpmDefault: 1.50, rpmMin: 0.0, rpmMax: 80.0 },
+      { id: 'snapchat', label: 'Snapchat', rpmDefault: 0.30, rpmMin: 0.0, rpmMax: 25.0 },
+      { id: 'linkedin', label: 'LinkedIn', rpmDefault: 8.00, rpmMin: 0.0, rpmMax: 300.0 },
+      { id: 'pinterest', label: 'Pinterest', rpmDefault: 0.80, rpmMin: 0.0, rpmMax: 50.0 },
+      { id: 'spotify', label: 'Spotify', rpmDefault: 0.004, rpmMin: 0.0, rpmMax: 1.0 }
+    ];
+
+    const platformIcons = {
+      yt_long: `<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.516 0-9.387.507a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.969.503 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.507 9.387.507 9.387.507s7.517 0 9.387-.507a3.003 3.003 0 0 0 2.11-2.11C24 15.969 24 12 24 12s0-3.968-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
+      yt_short: `<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.72 7.78a3.75 3.75 0 0 0-5.04-1.4L10 7.82l-.68-.4A3.75 3.75 0 0 0 4.28 12.5l1.4 2.38-1.4 2.38a3.75 3.75 0 0 0 5.04 1.4L14 16.18l.68.4a3.75 3.75 0 0 0 5.04-5.12L18.32 9.1l-1.4-2.38L17.72 7.78zM9.5 14.5v-5l4.5 2.5-4.5 2.5z"/></svg>`,
+      tiktok: `<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.02 1.59 4.17.93.99 2.21 1.64 3.56 1.83v3.83c-1.41-.07-2.79-.58-3.92-1.48-.35-.29-.68-.61-.97-.96v6.23a6.83 6.83 0 0 1-1.78 4.67c-1.65 1.76-4.14 2.72-6.57 2.4-2.82-.26-5.3-2.3-5.96-5.05A6.81 6.81 0 0 1 2.24 10.9c.96-2.9 3.69-4.88 6.74-4.81.1 0 .2 0 .3 0v3.9c-1.42.06-2.78.89-3.4 2.19-.88 1.69-.47 3.91 1.03 5.06a3.29 3.29 0 0 0 4.88-.77 3.32 3.32 0 0 0 .5-1.79V.02z"/></svg>`,
+      ig_reels: `<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`,
+      fb_reels: `<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.8z"/></svg>`,
+      twitch: `<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>`,
+      x_twitter: `<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+      snapchat: `<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.206.793c.99 0 4.347.276 5.935 1.888 1.085 1.101 1.423 2.586 1.574 3.879.075.646.135 1.269.185 1.768.024.239.045.451.068.648.477-.083 1.009-.134 1.579-.134.984 0 1.806.162 2.406.47.426.219.759.568.759 1.004 0 .474-.376.793-1.079 1.011-1.001.311-3.248.521-5.074.532.059.618.104 1.231.104 1.839 0 1.631-.42 3.198-1.932 4.283-.744.534-1.627.774-2.535.774-1.255 0-2.296-.339-3.167-.836-.793-.453-1.398-.956-1.91-1.354-.404-.314-.667-.428-1.048-.428-.364 0-.594.103-.926.372-.644.521-1.277 1.076-2.018 1.55-.385.249-.792.391-1.239.391-.512 0-.943-.183-1.224-.506-.294-.339-.34-.812-.152-1.349.235-.671.829-1.184 1.404-1.72.602-.56 1.218-1.135 1.219-1.723 0-.115-.016-.22-.036-.325-.231-1.164-1.383-2.2-2.446-2.494-.376-.105-.641-.283-.641-.637 0-.213.105-.407.284-.537.565-.408 1.26-.79 2.218-.79.453 0 .901.042 1.323.115.089.015.179.022.27.022.227 0 .364-.088.343-.303-.027-.279-.064-.583-.097-.872-.135-1.157-.237-2.023-.68-2.894-1.36-2.675-4.025-3.617-6.155-3.617-.839 0-1.498.088-1.956.232-.926.291-1.373.778-1.463 1.22-.038.186-.01.363.078.521.223.398.34.748.34 1.169 0 .656-.276 1.118-.886 1.118-.33 0-.651-.173-.846-.314-.322-.236-.505-.381-.705-.565-.335-.309-.413-.673-.24-1.076.168-.391.511-.679.926-.956.539-.361 1.156-.644 1.854-.85.776-.23 1.625-.341 2.528-.341 2.051 0 4.247.675 5.601 2.284.924 1.099 1.622 2.618 1.622 4.732v.02c-.001 2.604-.852 4.874-2.535 6.044-1.354.941-2.97 1.059-4.271 1.059-1.108 0-1.915-.506-2.005-.96-.022-.114-.016-.22.044-.311.135-.205.314-.375.515-.539.976-.799 1.094-1.469 1.094-1.891 0-.59-.43-1.071-.96-1.071-.163 0-.327.044-.498.127-.291.14-.675.383-1.093.676.095-.994.231-2.035.436-3.098.183-.949.406-1.855.664-2.702.433-1.422.949-2.275 1.49-2.467.425-.15 1.004-.195 1.583-.195.328 0 .662.013.982.023.491.016 1.44.047 2.265.047.676 0 1.49-.025 2.015-.039.361-.009.661-.016.888-.016 1.054 0 1.613.176 2.082.59.569.502.968 1.238 1.297 2.15.198.547.361 1.124.504 1.694.29 1.156.489 1.982.74 2.572.226.532.29.808.29 1.065 0 .415-.203.72-.623.989l-1.203.803c-.339.227-.47.586-.346.936.12.34.475.558.875.593 1.06.092 2.392-.064 3.575-.457-.005.727-.03 1.411-.09 2.055-.113 1.219-.399 2.149-.898 2.752-1.237 1.494-3.063 2.516-5.559 2.516-1.347 0-2.574-.342-3.656-.926-.834-.451-1.565-1.086-2.177-1.635-.307-.275-.566-.507-.821-.507-.297 0-.572.257-.881.567-1.088 1.093-2.493 2.1-3.955 2.1-.337 0-.632-.214-.632-.541 0-.564.532-1.447 1.423-2.039.865-.575 1.952-.942 2.868-1.414.292-.15.54-.279.746-.444.152-.122.227-.269.227-.429 0-.29-.232-.536-.554-.702-.488-.251-1.084-.571-1.631-.951-1.447-1.005-2.14-2.372-2.14-3.924 0-1.494.731-2.94 1.975-4.106.711-.667 1.596-1.242 2.665-1.733.446-.205.614-.648.369-1.083-.234-.415-.233-.806-.211-1.171.022-.372.016-.754-.319-1.084-.116-.115-.261-.181-.42-.181z"/></svg>`,
+      linkedin: `<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>`,
+      pinterest: `<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.628 0 12-5.372 12-12S18.628 0 12 0z"/></svg>`,
+      spotify: `<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>`
+    };
+
+    const niches = [
+      { id: 'finance', label: 'Finance / Tech', mult: 2.20 },
+      { id: 'education', label: 'Education / How-To', mult: 1.30 },
+      { id: 'music', label: 'Music / Audio', mult: 1.10 },
+      { id: 'sports', label: 'Sports / Outdoors', mult: 1.05 },
+      { id: 'news', label: 'News / Politics', mult: 1.50 },
+      { id: 'travel', label: 'Travel / Adventure', mult: 1.15 },
+      { id: 'food', label: 'Food / Cooking', mult: 1.20 },
+      { id: 'fitness', label: 'Fitness / Health', mult: 1.25 },
+      { id: 'beauty', label: 'Beauty / Fashion', mult: 1.35 },
+      { id: 'diy', label: 'DIY / Crafts', mult: 0.90 },
+      { id: 'lifestyle', label: 'Lifestyle / Vlog', mult: 1.00 },
+      { id: 'gaming', label: 'Gaming / Esports', mult: 0.75 },
+      { id: 'comedy', label: 'Comedy / Jokes', mult: 0.85 }
+    ];
+
+    const locations = [
+      { id: 'us_uk_ca', label: 'US / UK / CA', mult: 1.35 },
+      { id: 'eu_west', label: 'Western Europe', mult: 1.10 },
+      { id: 'nordic', label: 'Nordic Countries', mult: 1.20 },
+      { id: 'oceania', label: 'Oceania', mult: 1.15 },
+      { id: 'middle_east', label: 'Middle East', mult: 0.85 },
+      { id: 'africa', label: 'Africa', mult: 0.50 },
+      { id: 'eu_east', label: 'Eastern Europe', mult: 0.70 },
+      { id: 'se_asia', label: 'Southeast Asia', mult: 0.55 },
+      { id: 'global', label: 'Global Mix', mult: 1.00 },
+      { id: 'asia_latam', label: 'Asia / LatAm', mult: 0.65 }
+    ];
+
+    const currencies = [
+      { code: 'USD', symbol: '$', locale: 'en-US', label: 'US Dollar', rate: 1.00 },
+      { code: 'EUR', symbol: '\u20AC', locale: 'en-US', label: 'Euro', rate: 0.92 },
+      { code: 'GBP', symbol: '\u00A3', locale: 'en-US', label: 'British Pound', rate: 0.79 },
+      { code: 'JPY', symbol: '\u00A5', locale: 'en-US', label: 'Japanese Yen', rate: 149.50, noDecimal: true },
+      { code: 'AUD', symbol: 'A$', locale: 'en-US', label: 'Australian Dollar', rate: 1.54 },
+      { code: 'CAD', symbol: 'C$', locale: 'en-US', label: 'Canadian Dollar', rate: 1.37 },
+      { code: 'CHF', symbol: 'CHF', locale: 'en-US', label: 'Swiss Franc', rate: 0.88 },
+      { code: 'SEK', symbol: 'kr', locale: 'en-US', label: 'Swedish Krona', rate: 10.40 },
+      { code: 'NOK', symbol: 'kr', locale: 'en-US', label: 'Norwegian Krone', rate: 10.60 },
+      { code: 'DKK', symbol: 'kr', locale: 'en-US', label: 'Danish Krone', rate: 6.85 },
+      { code: 'NZD', symbol: 'NZ$', locale: 'en-US', label: 'New Zealand Dollar', rate: 1.65 },
+      { code: 'SGD', symbol: 'S$', locale: 'en-US', label: 'Singapore Dollar', rate: 1.34 },
+      { code: 'HKD', symbol: 'HK$', locale: 'en-US', label: 'Hong Kong Dollar', rate: 7.83 },
+      { code: 'KRW', symbol: '\u20A9', locale: 'en-US', label: 'South Korean Won', rate: 1320.00, noDecimal: true },
+      { code: 'CNY', symbol: '\u00A5', locale: 'en-US', label: 'Chinese Yuan', rate: 7.24 },
+      { code: 'BRL', symbol: 'R$', locale: 'en-US', label: 'Brazilian Real', rate: 5.05 },
+      { code: 'MXN', symbol: 'MX$', locale: 'en-US', label: 'Mexican Peso', rate: 17.20 },
+      { code: 'INR', symbol: '\u20B9', locale: 'en-US', label: 'Indian Rupee', rate: 83.50 },
+      { code: 'ZAR', symbol: 'R', locale: 'en-US', label: 'South African Rand', rate: 18.40 }
+    ];
+
+    const monetizationOptions = {
+      yt_long: [
+        { id: 'ads', label: 'AdSense Ads', mult: 1.00, desc: 'Pre-roll and mid-roll ad displays' },
+        { id: 'subs', label: 'AdSense + Fans', mult: 1.40, desc: 'Memberships & Super Chats' },
+        { id: 'sponsor', label: 'Sponsor Video', mult: 2.80, desc: 'Direct integrated sponsorships' }
+      ],
+      yt_short: [
+        { id: 'ads', label: 'Shorts Fund', mult: 1.00, desc: 'Shared creator fund pool' },
+        { id: 'sponsor', label: 'Sponsor Shorts', mult: 3.50, desc: 'Direct brand integration placements' }
+      ],
+      tiktok: [
+        { id: 'rewards', label: 'Creator Rewards', mult: 1.00, desc: 'Standard ad views payout' },
+        { id: 'gifts', label: 'Shop & Gifts', mult: 1.70, desc: 'TikTok Shop affiliate and live gifts' },
+        { id: 'sponsor', label: 'Direct Sponsor', mult: 3.20, desc: 'Direct brand deals off-platform' }
+      ],
+      ig_reels: [
+        { id: 'bonus', label: 'Reels Bonus', mult: 1.00, desc: 'Ad impression share bonus program' },
+        { id: 'sponsor', label: 'Reels Sponsor', mult: 3.00, desc: 'Integrated brand deals' }
+      ],
+      fb_reels: [
+        { id: 'ads', label: 'Overlay Ads', mult: 1.00, desc: 'Sticker and banner overlays' },
+        { id: 'stars', label: 'Stars Program', mult: 1.60, desc: 'Fan memberships and virtual stars' }
+      ],
+      twitch: [
+        { id: 'ads', label: 'Stream Ads', mult: 1.00, desc: 'Standard ad rolls per hour' },
+        { id: 'subs', label: 'Fan Subscribers', mult: 2.40, desc: 'Tier 1/2/3 subscriptions share' },
+        { id: 'sponsor', label: 'Sponsor Overlay', mult: 3.50, desc: 'Direct brand stream overlays' }
+      ],
+      x_twitter: [
+        { id: 'ads', label: 'Ad Revenue Share', mult: 1.00, desc: 'Reply-based ad impression pool' },
+        { id: 'subs', label: 'X Premium Subs', mult: 2.00, desc: 'Subscription revenue from followers' },
+        { id: 'sponsor', label: 'Brand Sponsorship', mult: 3.50, desc: 'Direct promoted post deals' }
+      ],
+      snapchat: [
+        { id: 'spotlight', label: 'Spotlight Bonus', mult: 1.00, desc: 'Viral video bonus program' },
+        { id: 'ads', label: 'Story Ads Share', mult: 0.80, desc: 'Ad revenue from story views' },
+        { id: 'sponsor', label: 'Sponsored Lens', mult: 4.00, desc: 'Custom branded AR lens deals' }
+      ],
+      linkedin: [
+        { id: 'ads', label: 'Ad Revenue Share', mult: 1.00, desc: 'In-stream ad impressions' },
+        { id: 'subs', label: 'Premium Subs', mult: 1.50, desc: 'Newsletter and article subscriptions' },
+        { id: 'sponsor', label: 'Sponsored Content', mult: 3.00, desc: 'Direct brand partnership posts' }
+      ],
+      pinterest: [
+        { id: 'ads', label: 'Idea Pin Bonus', mult: 1.00, desc: 'Creator fund for Idea Pins' },
+        { id: 'affiliate', label: 'Affiliate Links', mult: 2.50, desc: 'Commission from product pins' },
+        { id: 'sponsor', label: 'Brand Collab', mult: 3.00, desc: 'Paid brand pin campaigns' }
+      ],
+      spotify: [
+        { id: 'streams', label: 'Stream Royalties', mult: 1.00, desc: 'Per-stream payout from label' },
+        { id: 'merch', label: 'Merch Table', mult: 4.00, desc: 'Spotify merch affiliate program' },
+        { id: 'sponsor', label: 'Podcast Ads', mult: 5.00, desc: 'Dynamic ad insertion revenue' }
+      ]
+    };
+
+    // State Variables (By default, choose placeholder state)
+    let currentPlatformId = null;
+    let currentNicheId = null;
+    let currentLocationId = null;
+    let currentMonetizationId = null;
+    let currentCurrency = currencies[0];
+
+    // Dom Elements
+    const platformLabel = el('platformLabel');
+
+    const viewsRange = el('viewsRange');
+    const viewsInput = el('viewsInput');
+    const viewsNumber = el('viewsNumber');
+
+    const rpmInput = el('rpmInput');
+    const rpmRange = el('rpmRange');
+    const rpmDisplayVal = el('rpmDisplayVal');
+    const rpmRangeMin = el('rpmRangeMin');
+    const rpmRangeMax = el('rpmRangeMax');
+
+    const dailyOut = el('dailyOut');
+    const monthlyOut = el('monthlyOut');
+    const yearlyOut = el('yearlyOut');
+
+    const flowViews = el('flowViews');
+    const flowRpm = el('flowRpm');
+    const flowRpmCalc = el('flowRpmCalc');
+    const flowRev = el('flowRev');
+    const formulaExplanation = el('formulaExplanation');
+
+    // Fetch active platform details
+    const getPlatform = () => platforms.find(p => p.id === currentPlatformId);
+
+    // Modal Control Helpers
+    const showModal = (id) => {
+      const modal = el(`${id}Modal`);
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        // Focus the first focusable element inside the modal
+        const firstFocusable = modal.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (firstFocusable) {
+          firstFocusable.focus();
+        }
+      }
+    };
+
+    const hideModal = (id) => {
+      const modal = el(`${id}Modal`);
+      if (modal) {
+        modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+        // Return focus to the trigger that opened this modal
+        const trigger = el(`${id}Trigger`);
+        if (trigger) trigger.focus();
+      }
+    };
+
+    // Populate Platform Modal List Options
+    const initPlatforms = () => {
+      const list = el('platformModalList');
+      if (!list) return;
+      list.innerHTML = '';
+      platforms.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `modal-list-item border text-left flex items-center gap-3 w-full bg-black transition-all duration-150 ${currentPlatformId === p.id ? 'border-white text-white bg-[#121212]' : 'border-[#1f1f1f] text-[#a3a3a3] hover:border-[#404040] hover:text-white'}`;
+        btn.innerHTML = `
+          <span class="opacity-90">${platformIcons[p.id] || ''}</span>
+          <div class="flex flex-col">
+            <span class="font-mono text-xs font-semibold">${p.label}</span>
+            <span class="text-[9px] text-[#525252] font-mono mt-0.5">Base: $${p.rpmDefault.toFixed(2)}</span>
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          currentPlatformId = p.id;
+          
+          const trigger = el('platformTrigger');
+          trigger.querySelector('.trigger-text').textContent = p.label;
+          trigger.querySelector('.trigger-text').classList.remove('text-[#737373]');
+          hideModal('platform');
+          trigger.focus();
+
+          // Reset monetization method selection
+          currentMonetizationId = null;
+          const monTrigger = el('monetizationTrigger');
+          monTrigger.querySelector('.trigger-text').textContent = 'Choose monetization...';
+          monTrigger.querySelector('.trigger-text').classList.add('text-[#737373]');
+
+          platformLabel.textContent = p.label;
+          rpmRange.min = String(p.rpmMin);
+          rpmRange.max = String(p.rpmMax);
+          rpmRange.step = p.rpmMax <= 10 ? '0.05' : '0.10';
+
+          rpmRangeMin.textContent = `$${Number(p.rpmMin).toFixed(2)}`;
+          rpmRangeMax.textContent = `$${Number(p.rpmMax).toFixed(2)}`;
+
+          initPlatforms(); // Refresh modal list active styles
+          renderMonetizations();
+          recalculateRpmAndOutputs(true, true);
+        });
+        list.appendChild(btn);
+      });
+    };
+
+    // Populate Niche Modal List Options
+    const renderNiches = () => {
+      const list = el('nicheModalList');
+      if (!list) return;
+      list.innerHTML = '';
+      niches.forEach(n => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `modal-list-item border justify-between w-full bg-black transition-all duration-150 ${currentNicheId === n.id ? 'border-white text-white bg-[#121212]' : 'border-[#1f1f1f] text-[#a3a3a3] hover:border-[#404040] hover:text-white'}`;
+        btn.innerHTML = `
+          <span class="font-mono text-xs font-semibold">${n.label}</span>
+          <span class="font-mono text-xs text-[#737373]">×${n.mult.toFixed(2)}</span>
+        `;
+        btn.addEventListener('click', () => {
+          currentNicheId = n.id;
+          
+          const trigger = el('nicheTrigger');
+          trigger.querySelector('.trigger-text').textContent = n.label;
+          trigger.querySelector('.trigger-text').classList.remove('text-[#737373]');
+          hideModal('niche');
+          trigger.focus();
+
+          renderNiches(); // Refresh active styles
+          recalculateRpmAndOutputs(true, true);
+        });
+        list.appendChild(btn);
+      });
+    };
+
+    // Populate Location Modal List Options
+    const renderLocations = () => {
+      const list = el('locationModalList');
+      if (!list) return;
+      list.innerHTML = '';
+      locations.forEach(l => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `modal-list-item border justify-between w-full bg-black transition-all duration-150 ${currentLocationId === l.id ? 'border-white text-white bg-[#121212]' : 'border-[#1f1f1f] text-[#a3a3a3] hover:border-[#404040] hover:text-white'}`;
+        btn.innerHTML = `
+          <span class="font-mono text-xs font-semibold">${l.label}</span>
+          <span class="font-mono text-xs text-[#737373]">×${l.mult.toFixed(2)}</span>
+        `;
+        btn.addEventListener('click', () => {
+          currentLocationId = l.id;
+          
+          const trigger = el('locationTrigger');
+          trigger.querySelector('.trigger-text').textContent = l.label;
+          trigger.querySelector('.trigger-text').classList.remove('text-[#737373]');
+          hideModal('location');
+          trigger.focus();
+
+          renderLocations(); // Refresh active styles
+          recalculateRpmAndOutputs(true, true);
+        });
+        list.appendChild(btn);
+      });
+    };
+
+    // Populate Monetization Method Modal List Options dynamically
+    const renderMonetizations = () => {
+      const list = el('monetizationModalList');
+      if (!list) return;
+      list.innerHTML = '';
+
+      if (!currentPlatformId) {
+        list.innerHTML = `<div class="p-6 text-xs text-[#525252] font-mono text-center select-none">Select a platform first to see monetization options</div>`;
+        return;
+      }
+
+      const opts = monetizationOptions[currentPlatformId] || [];
+      opts.forEach(m => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `modal-list-item border justify-between w-full bg-black transition-all duration-150 ${currentMonetizationId === m.id ? 'border-white text-white bg-[#121212]' : 'border-[#1f1f1f] text-[#a3a3a3] hover:border-[#404040] hover:text-white'}`;
+        btn.innerHTML = `
+          <div class="flex flex-col pr-4">
+            <span class="font-mono text-xs font-semibold">${m.label}</span>
+            <span class="text-[9px] text-[#525252] font-sans mt-0.5 leading-tight">${m.desc}</span>
+          </div>
+          <span class="font-mono text-xs text-[#737373] shrink-0">×${m.mult.toFixed(2)}</span>
+        `;
+        btn.addEventListener('click', () => {
+          currentMonetizationId = m.id;
+          
+          const trigger = el('monetizationTrigger');
+          trigger.querySelector('.trigger-text').textContent = m.label;
+          trigger.querySelector('.trigger-text').classList.remove('text-[#737373]');
+          hideModal('monetization');
+          trigger.focus();
+
+          renderMonetizations(); // Refresh active styles
+          recalculateRpmAndOutputs(true, true);
+        });
+        list.appendChild(btn);
+      });
+    };
+
+    // Populate Currency Modal List Options
+    const initCurrencies = () => {
+      const list = el('currencyModalList');
+      if (!list) return;
+      list.innerHTML = '';
+      currencies.forEach(c => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `modal-list-item border text-left w-full bg-black transition-all duration-150 ${currentCurrency.code === c.code ? 'border-white text-white bg-[#121212]' : 'border-[#1f1f1f] text-[#a3a3a3] hover:border-[#404040] hover:text-white'}`;
+        btn.innerHTML = `
+          <div class="flex flex-col">
+            <span class="font-mono text-xs font-semibold">${c.symbol} — ${c.label}</span>
+            <span class="text-[9px] text-[#525252] font-mono mt-0.5">${c.code}</span>
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          currentCurrency = c;
+          
+          el('currencyLabel').textContent = c.code;
+          hideModal('currency');
+          el('currencyTrigger').focus();
+          
+          initCurrencies(); // Refresh active styles
+          recalculateRpmAndOutputs(false, true);
+        });
+        list.appendChild(btn);
+      });
+    };
+
+    // Wire up triggers to show modals
+    const setupModalTriggers = () => {
+      const keys = ['platform', 'niche', 'location', 'monetization', 'currency'];
+      keys.forEach(key => {
+        const trigger = el(`${key}Trigger`);
+        if (trigger) {
+          trigger.addEventListener('click', () => {
+            showModal(key);
+          });
+        }
+      });
+    };
+
+    // Close buttons event handlers
+    document.querySelectorAll('.close-modal-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        hideModal(btn.dataset.modal);
+      });
+    });
+
+    // Close when clicking backdrops
+    const modalKeys = ['platform', 'niche', 'location', 'monetization', 'currency'];
+    modalKeys.forEach(id => {
+      const modal = el(`${id}Modal`);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            hideModal(id);
+          }
+        });
+      }
+    });
+
+    // Close on escape key press
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        modalKeys.forEach(id => hideModal(id));
+      }
+    });
+
+    // Formula calculation math
+    const recalculateRpmAndOutputs = (resetRpmInput = true, animate = true) => {
+      if (!currentPlatformId || !currentNicheId || !currentLocationId || !currentMonetizationId) {
+        updateOutputs(animate);
+        return;
+      }
+
+      const activePlatform = getPlatform();
+      const niche = niches.find(n => n.id === currentNicheId) || niches[0];
+      const loc = locations.find(l => l.id === currentLocationId) || locations[0];
+      const opts = monetizationOptions[currentPlatformId] || [];
+      const monet = opts.find(o => o.id === currentMonetizationId) || opts[0];
+
+      if (resetRpmInput) {
+        const computedRpm = activePlatform.rpmDefault * niche.mult * loc.mult * monet.mult;
+        rpmInput.value = computedRpm.toFixed(2);
+        rpmRange.value = String(clamp(computedRpm, Number(rpmRange.min), Number(rpmRange.max)));
+      }
+
+      updateOutputs(animate);
+    };
+
+    // Re-renders formula visual pipeline dynamically
+    const updateFormulaVisuals = (views, rpm, monthly) => {
+      if (!flowViews || !flowRpm || !flowRpmCalc || !flowRev || !formulaExplanation) return;
+
+      const p = getPlatform();
+      const niche = niches.find(n => n.id === currentNicheId) || niches[0];
+      const loc = locations.find(l => l.id === currentLocationId) || locations[0];
+      const opts = monetizationOptions[currentPlatformId] || [];
+      const monet = opts.find(o => o.id === currentMonetizationId) || opts[0];
+
+      flowViews.textContent = formatNumber(views);
+      flowRpm.textContent = formatMoneyDecimal(rpm);
+      
+      // Multipliers math explanation inside effective RPM card
+      const sym = currentCurrency ? currentCurrency.symbol : '$';
+      flowRpmCalc.textContent = `Base: ${sym}${p.rpmDefault.toFixed(2)} × ${niche.mult.toFixed(2)} niche × ${loc.mult.toFixed(2)} loc × ${monet.mult.toFixed(2)} mon`;
+      flowRev.textContent = formatMoney(convertToCurrency(monthly));
+
+      // Generate human-friendly narrative
+      const formattedViews = formatNumber(views);
+      const baseRpmStr = formatMoneyDecimal(p.rpmDefault);
+      const nicheStr = niche.label;
+      const locationStr = loc.label;
+      const monetStr = monet.label;
+      const finalRpmStr = formatMoneyDecimal(rpm);
+      const convertedMonthly = convertToCurrency(monthly);
+      const monthlyStr = formatMoney(convertedMonthly);
+      const currencyCode = currentCurrency ? currentCurrency.code : 'USD';
+
+      let explanation = `<p>Every 1,000 views on <strong>${p.label}</strong> starts with a baseline RPM of <strong>${baseRpmStr}</strong>. `;
+      explanation += `Factoring in your content niche in <strong>${nicheStr}</strong> (multiplier <strong>×${niche.mult.toFixed(2)}</strong>), `;
+      explanation += `your audience in <strong>${locationStr}</strong> (multiplier <strong>×${loc.mult.toFixed(2)}</strong>), `;      explanation += ` and a monetization model of <strong>${monetStr}</strong> (multiplier <strong>×${monet.mult.toFixed(2)}</strong>), `;
+      explanation += `the calculated RPM is <strong>${finalRpmStr}</strong>.</p>`;
+
+      const units = views / 1000;
+      explanation += `<p class="mt-3">For your <strong>${formattedViews}</strong> monthly views, we divide by 1,000 to get <strong>${formatNumber(units)}</strong> units. `;
+      explanation += `Multiplying <strong>${formatNumber(units)}</strong> units by your current RPM of <strong>${finalRpmStr}</strong> yields an estimated monthly payout of <strong>${monthlyStr}</strong>${currencyCode !== 'USD' ? ` (converted from USD at rate ${currentCurrency.rate.toFixed(2)})` : ''}.</p>`;
+
+      formulaExplanation.innerHTML = explanation;
+    };
+
+    // Calculator engine updates values
+    const updateOutputs = (animate = false) => {
+      const viewsVal = clamp(Number(viewsInput.value) || 0, 0, 10000000000);
+      viewsInput.value = String(viewsVal);
+      viewsRange.value = String(clamp(viewsVal, 1000, 100000000));
+      viewsNumber.textContent = formatNumber(viewsVal);
+
+      // If placeholder select is active, output empty dashboard state
+      if (!currentPlatformId || !currentNicheId || !currentLocationId || !currentMonetizationId) {
+        dailyOut.textContent = '—';
+        monthlyOut.textContent = '—';
+        yearlyOut.textContent = '—';
+        rpmDisplayVal.textContent = '—';
+        
+        flowViews.textContent = formatNumber(viewsVal);
+        flowRpm.textContent = '—';
+        flowRpmCalc.textContent = '—';
+        flowRev.textContent = '—';
+
+        // Check which items are missing to give a friendly visual prompt
+        let missing = [];
+        if (!currentPlatformId) missing.push('Platform (01)');
+        if (!currentNicheId) missing.push('Niche (03)');
+        if (!currentLocationId) missing.push('Location (04)');
+        if (!currentMonetizationId) missing.push('Monetization (05)');
+
+        formulaExplanation.innerHTML = `<span class="text-[#737373] italic">Please specify ${missing.join(', ')} settings above to compute creator revenue.</span>`;
+        return;
+      }
+
+      const rMin = Number(rpmRange.min);
+      const rMax = Number(rpmRange.max);
+      const rpmVal = clamp(Number(rpmInput.value) || 0, 0, 1000);
+      
+      rpmInput.value = String(rpmVal);
+      rpmRange.value = String(clamp(rpmVal, rMin, rMax));
+      rpmDisplayVal.textContent = formatMoneyDecimal(rpmVal);
+
+      const monthlyUSD = (viewsVal / 1000) * rpmVal;
+      const monthly = convertToCurrency(monthlyUSD);
+      const daily = monthly / 30;
+      const yearly = monthly * 12;
+
+      // Update text nodes
+      dailyOut.textContent = formatMoney(daily);
+      monthlyOut.textContent = formatMoney(monthly);
+      yearlyOut.textContent = formatMoney(yearly);
+
+      // Trigger animations
+      if (animate) {
+        [dailyOut, monthlyOut, yearlyOut].forEach(el => {
+          el.classList.remove('fade-swap-num');
+          void el.offsetWidth; // force reflow
+          el.classList.add('fade-swap-num');
+        });
+      }
+
+      // Update dynamic formula visuals (pass USD so conversion happens once)
+      updateFormulaVisuals(viewsVal, rpmVal, monthlyUSD);
+    };
+
+    // Range input tracking events
+    viewsRange.addEventListener('input', () => {
+      viewsInput.value = viewsRange.value;
+      updateOutputs(false);
+    });
+
+    viewsInput.addEventListener('input', () => updateOutputs(false));
+
+    rpmRange.addEventListener('input', () => {
+      rpmInput.value = rpmRange.value;
+      updateOutputs(false);
+    });
+
+    rpmInput.addEventListener('input', () => {
+      recalculateRpmAndOutputs(false, false);
+    });
+
+    // Run Initializations
+    initPlatforms();
+    renderNiches();
+    renderLocations();
+    renderMonetizations();
+    initCurrencies();
+    setupModalTriggers();
+
+    rpmRangeMin.textContent = `$0.00`;
+    rpmRangeMax.textContent = `$150.00`;
+    rpmInput.value = '0.00';
+    rpmRange.value = '0';
+
+    updateOutputs(false);
+  </script>
+</Layout>
