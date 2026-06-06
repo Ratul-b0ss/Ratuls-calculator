@@ -3,6 +3,17 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout>
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="fixed inset-0 z-[100] bg-black flex items-center justify-center transition-opacity duration-500">
+    <div class="flex flex-col items-center gap-4">
+      <div class="relative w-10 h-10">
+        <div class="absolute inset-0 rounded-full border-2 border-[#262626]"></div>
+        <div class="absolute inset-0 rounded-full border-2 border-transparent border-t-white animate-spin"></div>
+      </div>
+      <span class="font-mono text-[11px] text-[#525252] uppercase tracking-widest">Loading calculator</span>
+    </div>
+  </div>
+
   <main class="relative bg-black min-h-screen pb-24 overflow-x-hidden">
     <!-- Faint grid background / radial overlay -->
     <div class="absolute inset-0 bg-[linear-gradient(to_right,#141414_1px,transparent_1px),linear-gradient(to_bottom,#141414_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-40 pointer-events-none"></div>
@@ -112,7 +123,7 @@ import Layout from '../layouts/Layout.astro';
               </div>
 
               <div class="py-1">
-                <input id="rpmRange" class="range-slider w-full" type="range" min="0" max="150" step="0.10" value="8.50" aria-label="RPM fine-tuning slider" />
+                <input id="rpmRange" class="range-slider w-full" type="range" min="0" max="150" step="0.10" value="0" aria-label="RPM fine-tuning slider" />
               </div>
 
               <div class="flex items-center justify-between mt-1 px-0.5">
@@ -122,7 +133,7 @@ import Layout from '../layouts/Layout.astro';
 
               <div class="relative mt-2">
                 <label for="rpmInput" class="sr-only">RPM value</label>
-                <input id="rpmInput" type="number" min="0" max="1000" step="0.01" class="w-full bg-[#000000] border border-[#262626] rounded-[6px] px-3 py-1.5 font-mono text-xs text-white focus:outline-none focus:border-white transition-colors" value="8.50" aria-label="Manual RPM input" />
+                <input id="rpmInput" type="number" min="0" max="1000" step="0.01" class="w-full bg-[#000000] border border-[#262626] rounded-[6px] px-3 py-1.5 font-mono text-xs text-white focus:outline-none focus:border-white transition-colors" value="0.00" aria-label="Manual RPM input" />
                 <span class="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[10px] text-[#525252]">USD / 1K views</span>
               </div>
             </div>
@@ -209,8 +220,8 @@ import Layout from '../layouts/Layout.astro';
               </div>
               
               <!-- Result -->
-              <div class="flex-1 bg-white rounded-md p-3 flex flex-col justify-center text-black min-w-0">
-                <span class="text-[9px] font-mono text-[#737373] opacity-60">EST. REVENUE</span>
+              <div class="flex-1 bg-white opacity-0.8 rounded-md p-3 flex flex-col justify-center text-black min-w-0">
+                <span class="text-[9px] font-mono text-balck">EST. REVENUE</span>
                 <span class="text-sm font-semibold text-black mt-1 truncate" id="flowRev">—</span>
               </div>
               
@@ -230,15 +241,15 @@ import Layout from '../layouts/Layout.astro';
     
     <!-- Platform Modal -->
     <div id="platformModal" role="dialog" aria-modal="true" aria-labelledby="platformModalTitle" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-      <div class="bg-[#0a0a0a] border border-[#262626] rounded-xl max-w-sm w-full p-6 shadow-2xl animate-modal-show flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between border-b border-[#1f1f1f] pb-3 mb-4">
+      <div class="bg-[#0a0a0a] border border-[#262626] rounded-xl max-w-sm w-full p-6 shadow-2xl animate-modal-show flex flex-col max-h-[85vh]">
+        <div class="flex flex-col min-h-0 flex-1">
+          <div class="flex items-center justify-between border-b border-[#1f1f1f] pb-3 mb-4 shrink-0">
             <span id="platformModalTitle" class="font-mono text-xs text-[#a3a3a3] uppercase tracking-wider">01 // SELECT PLATFORM</span>
             <button type="button" class="close-modal-btn font-mono text-xs text-[#737373] hover:text-white transition-colors" data-modal="platform">
               esc [x]
             </button>
           </div>
-          <div class="grid grid-cols-2 gap-2.5" id="platformModalList">
+          <div class="grid grid-cols-2 gap-2.5 modal-scroll-content" id="platformModalList">
             <!-- Populated dynamically via JS -->
           </div>
         </div>
@@ -247,15 +258,15 @@ import Layout from '../layouts/Layout.astro';
 
     <!-- Niche Modal -->
     <div id="nicheModal" role="dialog" aria-modal="true" aria-labelledby="nicheModalTitle" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-      <div class="bg-[#0a0a0a] border border-[#262626] rounded-xl max-w-sm w-full p-6 shadow-2xl animate-modal-show flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between border-b border-[#1f1f1f] pb-3 mb-4">
+      <div class="bg-[#0a0a0a] border border-[#262626] rounded-xl max-w-sm w-full p-6 shadow-2xl animate-modal-show flex flex-col max-h-[85vh]">
+        <div class="flex flex-col min-h-0 flex-1">
+          <div class="flex items-center justify-between border-b border-[#1f1f1f] pb-3 mb-4 shrink-0">
             <span id="nicheModalTitle" class="font-mono text-xs text-[#a3a3a3] uppercase tracking-wider">03 // SELECT CONTENT NICHE</span>
             <button type="button" class="close-modal-btn font-mono text-xs text-[#737373] hover:text-white transition-colors" data-modal="niche">
               esc [x]
             </button>
           </div>
-          <div class="space-y-2" id="nicheModalList">
+          <div class="space-y-2 modal-scroll-content" id="nicheModalList">
             <!-- Populated dynamically via JS -->
           </div>
         </div>
@@ -264,15 +275,15 @@ import Layout from '../layouts/Layout.astro';
 
     <!-- Location Modal -->
     <div id="locationModal" role="dialog" aria-modal="true" aria-labelledby="locationModalTitle" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-      <div class="bg-[#0a0a0a] border border-[#262626] rounded-xl max-w-sm w-full p-6 shadow-2xl animate-modal-show flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between border-b border-[#1f1f1f] pb-3 mb-4">
+      <div class="bg-[#0a0a0a] border border-[#262626] rounded-xl max-w-sm w-full p-6 shadow-2xl animate-modal-show flex flex-col max-h-[85vh]">
+        <div class="flex flex-col min-h-0 flex-1">
+          <div class="flex items-center justify-between border-b border-[#1f1f1f] pb-3 mb-4 shrink-0">
             <span id="locationModalTitle" class="font-mono text-xs text-[#a3a3a3] uppercase tracking-wider">04 // SELECT AUDIENCE LOCATION</span>
             <button type="button" class="close-modal-btn font-mono text-xs text-[#737373] hover:text-white transition-colors" data-modal="location">
               esc [x]
             </button>
           </div>
-          <div class="space-y-2" id="locationModalList">
+          <div class="space-y-2 modal-scroll-content" id="locationModalList">
             <!-- Populated dynamically via JS -->
           </div>
         </div>
@@ -281,15 +292,15 @@ import Layout from '../layouts/Layout.astro';
 
     <!-- Monetization Modal -->
     <div id="monetizationModal" role="dialog" aria-modal="true" aria-labelledby="monetizationModalTitle" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-      <div class="bg-[#0a0a0a] border border-[#262626] rounded-xl max-w-sm w-full p-6 shadow-2xl animate-modal-show flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between border-b border-[#1f1f1f] pb-3 mb-4">
+      <div class="bg-[#0a0a0a] border border-[#262626] rounded-xl max-w-sm w-full p-6 shadow-2xl animate-modal-show flex flex-col max-h-[85vh]">
+        <div class="flex flex-col min-h-0 flex-1">
+          <div class="flex items-center justify-between border-b border-[#1f1f1f] pb-3 mb-4 shrink-0">
             <span id="monetizationModalTitle" class="font-mono text-xs text-[#a3a3a3] uppercase tracking-wider">05 // SELECT MONETIZATION METHOD</span>
             <button type="button" class="close-modal-btn font-mono text-xs text-[#737373] hover:text-white transition-colors" data-modal="monetization">
               esc [x]
             </button>
           </div>
-          <div class="space-y-2" id="monetizationModalList">
+          <div class="space-y-2 modal-scroll-content" id="monetizationModalList">
             <!-- Populated dynamically via JS -->
           </div>
         </div>
@@ -298,15 +309,15 @@ import Layout from '../layouts/Layout.astro';
 
     <!-- Currency Modal -->
     <div id="currencyModal" role="dialog" aria-modal="true" aria-labelledby="currencyModalTitle" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-      <div class="bg-[#0a0a0a] border border-[#262626] rounded-xl max-w-sm w-full p-6 shadow-2xl animate-modal-show flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between border-b border-[#1f1f1f] pb-3 mb-4">
+      <div class="bg-[#0a0a0a] border border-[#262626] rounded-xl max-w-sm w-full p-6 shadow-2xl animate-modal-show flex flex-col max-h-[85vh]">
+        <div class="flex flex-col min-h-0 flex-1">
+          <div class="flex items-center justify-between border-b border-[#1f1f1f] pb-3 mb-4 shrink-0">
             <span id="currencyModalTitle" class="font-mono text-xs text-[#a3a3a3] uppercase tracking-wider">SELECT CURRENCY</span>
             <button type="button" class="close-modal-btn font-mono text-xs text-[#737373] hover:text-white transition-colors" data-modal="currency">
               esc [x]
             </button>
           </div>
-          <div class="grid grid-cols-2 gap-2.5" id="currencyModalList">
+          <div class="grid grid-cols-2 gap-2.5 modal-scroll-content" id="currencyModalList">
             <!-- Populated dynamically via JS -->
           </div>
         </div>
@@ -429,6 +440,39 @@ import Layout from '../layouts/Layout.astro';
     .fade-swap-num {
       animation: valueFadeIn 120ms cubic-bezier(0, 0, 0.2, 1);
       display: inline-block;
+    }
+
+    /* Modal scrollable content */
+    .modal-scroll-content {
+      overflow-y: auto;
+      flex: 1 1 auto;
+      min-height: 0;
+      -ms-overflow-style: none;
+      scrollbar-width: thin;
+      scrollbar-color: #404040 transparent;
+    }
+    .modal-scroll-content::-webkit-scrollbar {
+      width: 5px;
+    }
+    .modal-scroll-content::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .modal-scroll-content::-webkit-scrollbar-thumb {
+      background: #404040;
+      border-radius: 3px;
+    }
+
+    /* Input validation error state */
+    .input-error {
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 0 1px #ef4444;
+    }
+    .input-error-msg {
+      color: #ef4444;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      margin-top: 4px;
+      letter-spacing: 0.02em;
     }
   </style>
 
@@ -1011,6 +1055,52 @@ import Layout from '../layouts/Layout.astro';
       recalculateRpmAndOutputs(false, false);
     });
 
+    // Input validation helpers
+    const viewsErrorEl = document.createElement('div');
+    viewsErrorEl.className = 'input-error-msg hidden';
+    viewsErrorEl.textContent = 'Enter a valid number of views';
+    viewsInput.parentNode.appendChild(viewsErrorEl);
+
+    const rpmErrorEl = document.createElement('div');
+    rpmErrorEl.className = 'input-error-msg hidden';
+    rpmErrorEl.textContent = 'Enter a valid RPM value (0\u20131000)';
+    rpmInput.parentNode.appendChild(rpmErrorEl);
+
+    const validateViewsInput = () => {
+      const raw = viewsInput.value.trim();
+      const num = Number(raw);
+      if (raw === '' || isNaN(num) || num < 0) {
+        viewsInput.classList.add('input-error');
+        viewsErrorEl.classList.remove('hidden');
+        return false;
+      }
+      viewsInput.classList.remove('input-error');
+      viewsErrorEl.classList.add('hidden');
+      return true;
+    };
+
+    const validateRpmInput = () => {
+      const raw = rpmInput.value.trim();
+      const num = Number(raw);
+      if (raw === '' || isNaN(num) || num < 0 || num > 1000) {
+        rpmInput.classList.add('input-error');
+        rpmErrorEl.classList.remove('hidden');
+        return false;
+      }
+      rpmInput.classList.remove('input-error');
+      rpmErrorEl.classList.add('hidden');
+      return true;
+    };
+
+    viewsInput.addEventListener('blur', validateViewsInput);
+    viewsInput.addEventListener('input', () => {
+      if (viewsInput.classList.contains('input-error')) validateViewsInput();
+    });
+    rpmInput.addEventListener('blur', validateRpmInput);
+    rpmInput.addEventListener('input', () => {
+      if (rpmInput.classList.contains('input-error')) validateRpmInput();
+    });
+
     // Run Initializations
     initPlatforms();
     renderNiches();
@@ -1021,9 +1111,16 @@ import Layout from '../layouts/Layout.astro';
 
     rpmRangeMin.textContent = `$0.00`;
     rpmRangeMax.textContent = `$150.00`;
-    rpmInput.value = '0.00';
-    rpmRange.value = '0';
 
     updateOutputs(false);
+
+    // Dismiss loading overlay after minimum delay for perceived loading
+    setTimeout(() => {
+      const overlay = el('loadingOverlay');
+      if (overlay) {
+        overlay.style.opacity = '0';
+        setTimeout(() => overlay.remove(), 500);
+      }
+    }, 600);
   </script>
 </Layout>
